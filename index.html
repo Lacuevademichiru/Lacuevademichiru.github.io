@@ -67,21 +67,15 @@
     gap: 12px;
   }
   .logo-badge {
-    height: 58px;
-    width: 58px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--stone);
-    border: 2px solid var(--stone-light);
-    box-shadow: 0 0 0 4px var(--torch-soft);
+    height: 96px;
     flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
   }
   .logo-badge img {
     height: 100%;
-    width: 100%;
-    object-fit: cover;
-    object-position: center 15%;
-    transform: scale(1.6);
+    width: auto;
+    display: block;
   }
   .marca {
     font-size: 17px;
@@ -131,14 +125,6 @@
     padding: 40px 24px 80px;
   }
 
-  .ojal {
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin: 0 0 8px;
-  }
   h1 {
     font-size: clamp(24px, 4vw, 32px);
     font-weight: 700;
@@ -152,7 +138,7 @@
   .card {
     cursor: pointer;
     position: relative;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2 / 3;
     border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--stone-light);
@@ -299,7 +285,6 @@
   </div>
 
   <div id="contacto" class="seccion">
-    <p class="ojal">Hablemos</p>
     <h1>Contacto</h1>
     <p>Mi Twitter: <a href="https://x.com/Merquero44" target="_blank">@Merquero44</a></p>
   </div>
