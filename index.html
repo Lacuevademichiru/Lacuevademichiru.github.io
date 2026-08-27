@@ -173,14 +173,6 @@
     border-radius: 6px;
     border: 1px solid var(--torch-soft);
   }
-  .card span.titulo {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 32px 14px 12px;
-    background: linear-gradient(180deg, transparent, #120E17 92%);
-    font-size: 15px;
-    font-weight: 600;
-  }
 
   /* ---- Detalle ---- */
   #detalle { display: none; }
@@ -309,7 +301,7 @@
     card.className = 'card';
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    card.innerHTML = `<span class="etiqueta">Parche ES</span><img src="${p.imagen}" alt="${p.titulo}"><span class="titulo">${p.titulo}</span>`;
+    card.innerHTML = `<span class="etiqueta">Parche ES</span><img src="${p.imagen}" alt="${p.titulo}">`;
     card.onclick = () => mostrarDetalle(i);
     card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarDetalle(i); } };
     grid.appendChild(card);
