@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Cueva de Michiru</title>
+<style>
+  :root {
+    --ink: #1B1F2B;
+    --card: #242938;
+    --paper: #F3EEE4;
+    --muted: #A8AEC0;
+    --gold: #C9A227;
+    --border: #3A4157;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: system-ui, sans-serif;
+  }
+
+  /* ---- Encabezado con logo ---- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo img {
+    height: 64px;
+    width: auto;
+  }
+  .logo span {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  nav a:hover, nav a.activo {
+    color: var(--gold);
+  }
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    border-top: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card span {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 24px 10px 10px;
+    background: linear-gradient(180deg, transparent, rgba(27,31,43,0.95));
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  #detalle {
+    max-width: 700px;
+    display: none;
+  }
+  #detalle.visible { display: block; }
+  #detalle img {
+    width: 220px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    float: left;
+    margin-right: 24px;
+  }
+  #detalle h2 { margin-top: 0; }
+  #detalle p { line-height: 1.7; }
+  #detalle a {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--gold);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .seccion {
+    max-width: 700px;
+    display: none;
+    line-height: 1.7;
+  }
+  .seccion.visible { display: block; }
+  #lista { display: none; }
+  #lista.visible { display: block; }
+
+  .volver {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+  }
+  form input, form textarea {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--paper);
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  form button {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- Subí el archivo logo.png a la misma carpeta que este index.html en tu repositorio -->
+    <img src="logo.png" alt="La Cueva de Michiru">
+  </div>
+  <nav>
+    <a class="activo" onclick="mostrarSeccion('lista', this)">Proyectos</a>
+    <a onclick="mostrarSeccion('contacto', this)">Contacto</a>
+  </nav>
+</header>
+
+<main>
+
+  <div id="lista" class="visible">
+    <h1>Catálogo de proyectos</h1>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="detalle">
+    <span class="volver" onclick="mostrarLista()">&larr; volver</span>
+    <img id="d-img" src="" alt="">
+    <h2 id="d-titulo"></h2>
+    <p id="d-desc"></p>
+    <a id="d-link" href="#" target="_blank">Descargar parche</a>
+  </div>
+
+  <div id="contacto" class="seccion">
+    <h1>Contacto</h1>
+    <p>Mi Twitter: <a href="https://x.com/Merquero44" target="_blank" style="color: var(--gold);">https://x.com/Merquero44</a></p>
+  </div>
+
+</main>
+
+<script>
+  // ---- Proyectos ----
+  const proyectos = [
+    {
+      titulo: "Criminal Border 2nd Offence",
+      imagen: "portada.jpg",
+      descripcion: "Criminal Border 2nd Offence retoma la historia justo después de los sucesos de Criminal Border 1st Offence. Nuestro protagonista, Ninomae Itsuki, y sus nuevos amigos se encuentran en una situación complicada tras verse obligados a trabajar para el Umon-kai, un grupo de la yakuza. Cargando con una deuda de veinte millones de yenes, el grupo de estudiantes no tiene más remedio que ampliar su negocio de venta de la \"droga digital\" que Itsuki creó accidentalmente en la primera entrega.",
+      enlace: "https://www.mediafire.com/file/n34xzxe339qetbj/Criminal+Border+2nd+Offence+Parche+Espa%C3%B1ol.7z/file"
+    }
+  ];
+
+  const grid = document.getElementById('grid');
+  proyectos.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<img src="${p.imagen}" alt="${p.titulo}"><span>${p.titulo}</span>`;
+    card.onclick = () => mostrarDetalle(i);
+    grid.appendChild(card);
+  });
+
+  function ocultarTodo() {
+    document.querySelectorAll('#lista, .seccion, #detalle').forEach(el => {
+      el.classList.remove('visible');
+    });
+  }
+
+  function mostrarDetalle(i) {
+    const p = proyectos[i];
+    document.getElementById('d-img').src = p.imagen;
+    document.getElementById('d-titulo').textContent = p.titulo;
+    document.getElementById('d-desc').textContent = p.descripcion;
+    document.getElementById('d-link').href = p.enlace;
+    ocultarTodo();
+    document.getElementById('detalle').classList.add('visible');
+  }
+
+  function mostrarLista() {
+    ocultarTodo();
+    document.getElementById('lista').classList.add('visible');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('activo'));
+    document.querySelector('nav a').classList.add('activo');
+  }
+
+  function mostrarSeccion(id, link) {
+    ocultarTodo();
+    document.getElementById(id).classList.add('visible');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('activo'));
+    link.classList.add('activo');
+  }
+</script>
+
+</body>
+</html>
