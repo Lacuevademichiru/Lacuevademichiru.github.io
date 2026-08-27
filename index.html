@@ -59,7 +59,7 @@
     const card = document.createElement('a');
     card.className = 'card';
     card.href = p.pagina;
-    card.innerHTML = `<span class="etiqueta">Parche ES</span><img src="${p.imagen}" alt="${p.titulo}">`;
+    card.innerHTML = `<div class="card-img"><span class="etiqueta">Parche ES</span><img src="${p.imagen}" alt="${p.titulo}"></div><div class="card-titulo">${p.titulo}</div>`;
     grid.appendChild(card);
   });
 
